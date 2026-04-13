@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Terbaik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #141414;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            color: #e50914;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .search-box input {
+            padding: 10px;
+            border: none;
+            outline: none;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .search-box button {
+            padding: 10px 15px;
+            border: none;
+            background: #e50914;
+            color: white;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .hero {
+            height: 280px;
+            background: url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            max-width: 500px;
+        }
+
+        .section {
+            padding: 20px 40px;
+        }
+
+        .movie-row {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+        }
+
+        .movie-row::-webkit-scrollbar { display: none; }
+
+        .movie-card {
+            min-width: 180px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .movie-card img {
+            width: 100%;
+            border-radius: 6px;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.1);
+        }
+
+        .movie-title {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .error { color: red; padding: 20px 40px; }
+        .empty { padding: 20px 40px; color: #aaa; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>FILM TERBAIK</h1>
+    <div class="search-box">
+        <form action="/" method="GET">
+            <input type="text" name="keyword" placeholder="Cari film..." value="<%= keyword %>" required>
+            <button type="submit">Cari</button>
+        </form>
+    </div>
+</header>
+
+<div class="hero">
+    <h2>Temukan Film Terbaik Favoritmu 🎬</h2>
+</div>
+
+<% if (error) { %>
+    <p class="error"><%= error %></p>
+<% } %>
+
+<!-- Rekomendasi -->
+<% if (movies && movies.length > 0) { %>
+<div class="section">
+    <h2>Rekomendasi</h2>
+    <div class="movie-row">
+        <% movies.slice(0,5).forEach(function(movie) { %>
+            <div class="movie-card">
+                <% if (movie.Poster !== 'N/A') { %>
+                    <img src="<%= movie.Poster %>">
+                <% } else { %>
+                    <div style="height:270px;background:#333;display:flex;align-items:center;justify-content:center;">No Image</div>
+                <% } %>
+                <div class="movie-title"><%= movie.Title %></div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Film Terbaik</h2>
+    <div class="movie-row">
+        <% movies.forEach(function(movie) { %>
+            <div class="movie-card">
+                <% if (movie.Poster !== 'N/A') { %>
+                    <img src="<%= movie.Poster %>">
+                <% } else { %>
+                    <div style="height:270px;background:#333;display:flex;align-items:center;justify-content:center;">No Image</div>
+                <% } %>
+                <div class="movie-title"><%= movie.Title %> (<%= movie.Year %>)</div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+<% } else if (keyword && !error) { %>
+    <p class="empty">Film tidak ditemukan 😢</p>
+<% } %>
+
+</body>
+</html>
